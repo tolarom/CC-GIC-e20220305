@@ -1,6 +1,5 @@
 ﻿# Submission — Kubernetes and Amazon EKS
 
-Copy this template to `cc-lab-YOUR_ID/kubernetes/README.md` in your own repository. Follow [the instructions](kubernetes-instruction.md). Put your screenshots in `kubernetes/images/`, your application files in `kubernetes/app/` and your YAML files in `kubernetes/k8s/`.
 
 - **Student name:Rom Tola**
 - **Student ID:e20220305**
@@ -43,8 +42,8 @@ Copy this template to `cc-lab-YOUR_ID/kubernetes/README.md` in your own reposito
 
 ## 8. Application on AWS
 
-- **Web address:** `http://…elb.amazonaws.com:8080`
-- **Tested by:** (alone, or team number and tests passed, for example 6 of 7)
+- **Web address:** `http://adadcc1ece5d142c6a510924fb533e6a-985659560.us-east-1.elb.amazonaws.com:8080`
+- **Tested by:** Team 3 (Peng Seyha and Rom Tola), Room 20.
 
 ![The load balancer with the DNS name of my web address](images/08-load-balancer.png)
 
@@ -64,16 +63,24 @@ Copy this template to `cc-lab-YOUR_ID/kubernetes/README.md` in your own reposito
 ## Questions
 
 1. You deleted a pod and a new one appeared. Which Kubernetes object made that happen, and how did it know that a pod was missing?
+
+   The Deployment's ReplicaSet tracks pods that match its selector. Deleting a pod reduced the active count to two, so the controller created a replacement to restore the desired count of three.
+
 2. You scaled to five pods, but after you applied version 2 there were three. Why? What should you change to keep five?
+
+   The scale command changed the live Deployment. Applying the v2 manifest restored its declared `spec.replicas: 3`. Setting that field to five preserves the new count on later applies.
+
 3. The site kept answering during the update to version 2. Explain the part of the `readinessProbe` in this.
+
+   The probe checks `/whoami` on each new pod. Once the probe succeeds, the Service can send the pod traffic. During a rolling update, ready pods from the earlier version can serve requests while their replacements start.
+
 4. `service.yaml` is the same file in both parts. What did it create on your computer, and what did it create on AWS?
+
+   Docker Desktop exposed the Service at `localhost:8080`. On EKS, the same Service provisioned an internet-facing Classic Load Balancer. Both forwarded traffic to port 80 in the pods.
+
 5. Compare EKS with the ECS service on Fargate from Lab 9. Name one thing you had to manage in this lab that Fargate managed for you, and one advantage of using Kubernetes.
 
-## Problems and how I solved them (optional)
-
-## AI note (optional)
-
-One suggestion an AI tool gave you and how you checked it.
+   On EKS, we chose the EC2 worker size and count and drained a worker for maintenance. Fargate manages the underlying worker machines. Kubernetes let us reuse the same Deployment and Service locally and on AWS by changing the container image address.
 
 ## Clean up
 

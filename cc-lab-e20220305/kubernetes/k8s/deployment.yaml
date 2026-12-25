@@ -23,7 +23,7 @@ spec:
             - name: NODE_NAME
               valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
             - name: TEAM_CODE
-              value: "none"
+              value: "T3-J2KJ"
           readinessProbe:
             httpGet: {path: /whoami, port: 80}
           lifecycle:
